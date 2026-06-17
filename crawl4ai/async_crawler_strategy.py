@@ -1022,7 +1022,7 @@ class AsyncPlaywrightCrawlerStrategy(AsyncCrawlerStrategy):
             # --- Phase 4: DOM processing before HTML capture ---
 
             # Update image dimensions if needed
-            if not self.browser_config.text_mode:
+            if config.update_image_dimensions and not self.browser_config.text_mode:
                 update_image_dimensions_js = load_js_script("update_image_dimensions")
                 try:
                     try:

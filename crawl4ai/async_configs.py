@@ -1321,6 +1321,10 @@ class CrawlerRunConfig():
                                      Default: IMAGE_SCORE_THRESHOLD (e.g., 3).
         exclude_external_images (bool): If True, exclude all external images from processing.
                                          Default: False.
+        update_image_dimensions (bool): If True, run update_image_dimensions.js before HTML capture
+                                        to set natural <img> width/height on the live DOM.
+                                        Set to False when using screenshot=True to avoid layout
+                                        distortion on CSS-scaled images. Default: True.
         table_score_threshold (int): Minimum score threshold for processing a table.
                                      Default: 7.
         table_extraction (TableExtractionStrategy): Strategy to use for table extraction.
@@ -1476,6 +1480,7 @@ class CrawlerRunConfig():
         table_score_threshold: int = 7,
         table_extraction: TableExtractionStrategy = None,
         exclude_external_images: bool = False,
+        update_image_dimensions: bool = True,
         exclude_all_images: bool = False,
         # Link and Domain Handling Parameters
         exclude_social_media_domains: list = None,
@@ -1605,6 +1610,7 @@ class CrawlerRunConfig():
         self.image_description_min_word_threshold = image_description_min_word_threshold
         self.image_score_threshold = image_score_threshold
         self.exclude_external_images = exclude_external_images
+        self.update_image_dimensions = update_image_dimensions
         self.exclude_all_images = exclude_all_images
         self.table_score_threshold = table_score_threshold
         
@@ -1968,6 +1974,7 @@ class CrawlerRunConfig():
             "table_extraction": self.table_extraction,
             "exclude_all_images": self.exclude_all_images,
             "exclude_external_images": self.exclude_external_images,
+            "update_image_dimensions": self.update_image_dimensions,
             "exclude_social_media_domains": self.exclude_social_media_domains,
             "exclude_external_links": self.exclude_external_links,
             "exclude_social_media_links": self.exclude_social_media_links,
