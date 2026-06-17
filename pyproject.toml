@@ -97,6 +97,4 @@ crawl4ai = { workspace = true }
 [dependency-groups]
 dev = [
     "crawl4ai",
-    "pytest>=9.1.0",
-    "pytest-asyncio>=1.4.0",
 ]
